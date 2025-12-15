@@ -1,0 +1,106 @@
+:root {
+  /* Light Theme (Default) */
+  --primary-start: #667eea;
+  --primary-end: #764ba2;
+  --secondary-start: #718096;
+  --secondary-end: #4a5568;
+  --accent: #60a5fa;
+
+  --danger-start: #ff6b6b;
+  --danger-end: #ee5a52;
+  --danger-bright: #e53e3e;
+  --danger-dark: #c53030;
+
+  --success-start: #48bb78;
+  --success-end: #38a169;
+
+  --text-primary: #2d3748;
+  --text-secondary: #4a5568;
+  --text-muted: #a0aec0;
+
+  --bg-primary: #f7fafc;
+  --bg-secondary: #edf2f7;
+  --bg-gradient-start: #667eea;
+  --bg-gradient-end: #764ba2;
+
+  --border-color: #e2e8f0;
+  --border-hover: #cbd5e0;
+
+  --white: #ffffff;
+  --black: #1a202c;
+
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --card-light: rgba(255, 255, 255, 0.6);
+  --card-hover: rgba(255, 255, 255, 0.8);
+  --card-shadow: rgba(0, 0, 0, 0.1);
+
+  --input-bg: #ffffff;
+  --input-border: #e2e8f0;
+  --input-focus: #667eea;
+
+  --button-primary-bg: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+  --button-secondary-bg: linear-gradient(135deg, var(--secondary-start), var(--secondary-end));
+}
+
+[data-theme="dark"] {
+  /* Dark Theme */
+  --primary-start: #7c3aed;
+  --primary-end: #a855f7;
+  --secondary-start: #64748b;
+  --secondary-end: #475569;
+  --accent: #60a5fa;
+
+  --danger-start: #ef4444;
+  --danger-end: #dc2626;
+  --danger-bright: #f87171;
+  --danger-dark: #b91c1c;
+
+  --success-start: #10b981;
+  --success-end: #059669;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e0;
+  --text-muted: #64748b;
+
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-gradient-start: #7c3aed;
+  --bg-gradient-end: #a855f7;
+
+  --border-color: #334155;
+  --border-hover: #475569;
+
+  --white: #f8fafc;
+  --black: #020617;
+
+  --card-bg: rgba(30, 41, 59, 0.95);
+  --card-light: rgba(30, 41, 59, 0.6);
+  --card-hover: rgba(30, 41, 59, 0.8);
+  --card-shadow: rgba(0, 0, 0, 0.3);
+
+  --input-bg: #1e293b;
+  --input-border: #334155;
+  --input-focus: #7c3aed;
+
+  --button-primary-bg: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+  --button-secondary-bg: linear-gradient(135deg, var(--secondary-start), var(--secondary-end));
+}
+
+/* Smooth transition for theme changes */
+body,
+.calculator-wrapper,
+.input-section,
+.breakdown-section,
+.history,
+.chart-card,
+.progress-card,
+.amortization-schedule,
+.breakdown-item,
+.table-row,
+.payment-card,
+.schedule-item,
+.input-field,
+.custom-tooltip,
+.progress-stat {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}

@@ -1,0 +1,74 @@
+.theme-toggle {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 3rem;
+  height: 3rem;
+  padding: 0.75rem;
+
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+
+  color: var(--text-primary);
+  cursor: pointer;
+
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 6px var(--card-shadow);
+
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--card-hover);
+  border-color: var(--border-hover);
+  transform: scale(1.1) rotate(10deg);
+  box-shadow: 0 6px 12px var(--card-shadow);
+}
+
+.theme-toggle:active {
+  transform: scale(0.95) rotate(-10deg);
+}
+
+.theme-toggle svg {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(15deg);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .theme-toggle {
+    top: 1rem;
+    right: 1rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.625rem;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .theme-toggle svg {
+    transition: none;
+  }
+
+  .theme-toggle:hover {
+    transform: none;
+  }
+
+  .theme-toggle:active {
+    transform: none;
+  }
+}

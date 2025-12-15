@@ -1,0 +1,43 @@
+/* Breakdown Styles */
+.breakdown-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.breakdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--card-light);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.breakdown-item:hover {
+  background: var(--card-hover);
+  transform: translateX(5px);
+}
+
+.breakdown-label {
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: clamp(0.875rem, 2vw, 1rem);
+}
+
+.breakdown-value {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: clamp(1rem, 2.5vw, 1.1rem);
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+  .breakdown-item {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}

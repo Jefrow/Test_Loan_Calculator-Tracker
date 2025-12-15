@@ -1,0 +1,150 @@
+/* History Table Styles */
+.no-payments {
+  text-align: center;
+  padding: clamp(2rem, 5vw, 3rem);
+  color: var(--text-muted);
+  font-size: clamp(1rem, 2vw, 1.1rem);
+}
+
+.table-container {
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px var(--card-shadow);
+}
+
+.payment-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card-bg);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table-header {
+  background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+  color: white;
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+}
+
+.table-row {
+  transition: background-color 0.3s ease;
+}
+
+.table-row:nth-child(even) {
+  background: var(--card-light);
+}
+
+.table-row:hover {
+  background: var(--card-hover);
+}
+
+.table-cell {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: clamp(0.75rem, 1.5vw, 1rem);
+}
+
+/* Payment Cards (Mobile) */
+.cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.payment-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px var(--card-shadow);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.payment-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 1px 4px var(--card-shadow);
+}
+
+.payment-card-header {
+  background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+  padding: 0.75rem 1rem;
+}
+
+.payment-card-badge {
+  color: white;
+  font-weight: 600;
+  font-size: clamp(0.875rem, 2vw, 0.9rem);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.payment-card-body {
+  padding: 1rem;
+}
+
+.payment-card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.payment-card-row:last-child {
+  border-bottom: none;
+}
+
+.payment-card-label {
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: clamp(0.875rem, 2vw, 0.9rem);
+}
+
+.payment-card-value {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: clamp(0.95rem, 2vw, 1rem);
+}
+
+.payment-card-footer {
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+  border-top: 2px solid var(--border-color);
+}
+
+.highlight-principal {
+  color: var(--success-start);
+}
+
+.highlight-interest {
+  color: var(--danger-bright);
+}
+
+.highlight-balance {
+  color: var(--primary-start);
+  font-size: clamp(1rem, 2.5vw, 1.1rem);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .table-container {
+    font-size: 0.9rem;
+  }
+
+  .table-header,
+  .table-cell {
+    padding: 0.75rem 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .table-container {
+    font-size: 0.8rem;
+  }
+}
