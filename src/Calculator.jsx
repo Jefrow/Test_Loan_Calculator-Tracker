@@ -1,14 +1,16 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect, lazy, Suspense } from "react";
 import StartingInputs from "./components/StartingInputs";
 import LoanBreakdown from "./components/LoanBreakdown";
 import Payments from "./components/Payments";
 import History from "./components/History";
-import PrincipalInterestChart from "./components/PrincipalInterestChart";
-import BalanceOverTimeChart from "./components/BalanceOverTimeChart";
-import PaymentHistoryChart from "./components/PaymentHistoryChart";
 import LoanProgress from "./components/LoanProgress";
 import ThemeToggle from "./components/ThemeToggle";
 import AmortizationSchedule from "./components/AmortizationSchedule";
+
+// Lazy load chart components to reduce initial bundle size
+const PrincipalInterestChart = lazy(() => import("./components/PrincipalInterestChart"));
+const BalanceOverTimeChart = lazy(() => import("./components/BalanceOverTimeChart"));
+const PaymentHistoryChart = lazy(() => import("./components/PaymentHistoryChart"));
 import { useLocalStorage } from "./hooks/useLocalStorage";
 import './styles/Calculator.css';
 import './styles/Themes.css';
@@ -108,7 +110,7 @@ const onPayment = useCallback(
       <ThemeToggle />
 
       {warning && (
-        <div className="warning-message">
+        <div className="warning-message" role="alert" aria-live="assertive">
           {warning}
         </div>
       )}
@@ -168,20 +170,22 @@ const onPayment = useCallback(
               />
 
               <div className="charts-section">
-                <PrincipalInterestChart
-                  paymentHistory={paymentHistory.payments}
-                  currentBalance={loanData.balance}
-                  originalPrincipal={paymentHistory.payments[0]?.prevBalance || loanData.principal}
-                />
+                <Suspense fallback={<div className="chart-loading" aria-label="Loading chart">Loading charts...</div>}>
+                  <PrincipalInterestChart
+                    paymentHistory={paymentHistory.payments}
+                    currentBalance={loanData.balance}
+                    originalPrincipal={paymentHistory.payments[0]?.prevBalance || loanData.principal}
+                  />
 
-                <BalanceOverTimeChart
-                  paymentHistory={paymentHistory.payments}
-                  originalPrincipal={paymentHistory.payments[0]?.prevBalance || loanData.principal}
-                />
+                  <BalanceOverTimeChart
+                    paymentHistory={paymentHistory.payments}
+                    originalPrincipal={paymentHistory.payments[0]?.prevBalance || loanData.principal}
+                  />
 
-                <div className="chart-full-width">
-                  <PaymentHistoryChart paymentHistory={paymentHistory.payments} />
-                </div>
+                  <div className="chart-full-width">
+                    <PaymentHistoryChart paymentHistory={paymentHistory.payments} />
+                  </div>
+                </Suspense>
               </div>
             </>
           )}

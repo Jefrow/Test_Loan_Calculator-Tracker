@@ -208,3 +208,27 @@
     margin-bottom: 1rem;
   }
 }
+
+/* Chart Loading State */
+.chart-loading {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  box-shadow: 0 8px 32px var(--card-shadow);
+  border: 1px solid var(--border-color);
+  margin-bottom: 2rem;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}

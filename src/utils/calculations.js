@@ -93,3 +93,55 @@ export const formatPayoffDate = (date) => {
   const options = { year: 'numeric', month: 'long' };
   return date.toLocaleDateString('en-US', options);
 };
+
+/**
+ * Calculate required monthly payment to pay off loan in target months
+ * Uses the amortization formula: M = P * [r(1+r)^n] / [(1+r)^n - 1]
+ * @param {number} principal - Loan principal amount
+ * @param {number} interestRate - Annual interest rate (e.g., 9.5 for 9.5%)
+ * @param {number} targetMonths - Desired payoff duration in months
+ * @returns {string|null} Required monthly payment, or null if invalid
+ */
+export const calcPaymentForDuration = (principal, interestRate, targetMonths) => {
+  const P = Number(principal);
+  const r = Number(interestRate) * 0.01 / 12; // Monthly rate
+  const n = Number(targetMonths);
+
+  // Validation
+  if (n <= 0 || P <= 0) {
+    return null;
+  }
+
+  // Edge case: 0% interest
+  if (r === 0) {
+    return (P / n).toFixed(2);
+  }
+
+  // Amortization formula
+  const monthlyPayment = P * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+
+  return monthlyPayment.toFixed(2);
+};
+
+/**
+ * Validate if target duration is reasonable
+ * @param {number} principal - Loan principal
+ * @param {number} interestRate - Annual interest rate
+ * @param {number} targetMonths - Target payoff months
+ * @returns {object} { isValid: boolean, reason: string }
+ */
+export const validateTargetDuration = (principal, interestRate, targetMonths) => {
+  const months = Number(targetMonths);
+
+  // Must be positive
+  if (months <= 0) {
+    return { isValid: false, reason: 'Duration must be greater than 0 months' };
+  }
+
+  // Maximum: 360 months (30 years) is reasonable
+  if (months > 360) {
+    return { isValid: false, reason: 'Maximum duration is 360 months (30 years)' };
+  }
+
+  return { isValid: true };
+};

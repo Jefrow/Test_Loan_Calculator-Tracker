@@ -22,3 +22,19 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment variables (if you add any in future)
+.env
+.env.local
+.env.production
+.env.development
+
+# Vercel
+.vercel
+
+# Testing
+coverage
+
+# Temporary files
+*.tmp
+*.temp
